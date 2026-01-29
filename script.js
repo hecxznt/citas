@@ -71,9 +71,8 @@ function setupRegisterForm() {
         localStorage.setItem('currentUserId', userData.id);
         currentUser = userData;
         
-        alert('¡Registro exitoso! Accediendo a tu landing page...');
-        setupLanding();
-        showPage('landingPage');
+        alert('¡Registro exitoso! Accediendo a tu dashboard privado...');
+        goToDashboard();
     });
 }
 
@@ -112,6 +111,7 @@ function setupLoginForm() {
         }
     });
 }
+
 function setupLanding() {
     if (!currentUser) return;
     
@@ -611,9 +611,14 @@ function displayRegisteredProfessionals() {
                                 <span>${professional.services.length} servicios</span>
                             </div>
                         </div>
-                        <button class="btn btn-primary btn-block" style="margin-top: 15px;" onclick="viewProfessionalLanding(${professional.id})">
-                            Ver Perfil
-                        </button>
+                        <div style="display: flex; gap: 10px; margin-top: 15px;">
+                            <button class="btn btn-primary" style="flex: 1;" onclick="viewProfessionalLanding(${professional.id})">
+                                Ver Perfil
+                            </button>
+                            <button class="btn" style="flex: 0; background: #e74c3c; color: white; padding: 10px 15px;" onclick="deleteProfessional(${professional.id}, '${professional.businessName}')">
+                                ❌ Eliminar
+                            </button>
+                        </div>
                     </div>
                 `;
             });
@@ -637,6 +642,14 @@ function viewProfessionalLanding(profId) {
     const prof = JSON.parse(localStorage.getItem(`user_${profId}`));
     // Mostrar landing page del profesional
     alert(`Abriendo landing page de ${prof.businessName}...\n(En una versión real, aquí se abriría su página pública)`);
+}
+
+function deleteProfessional(profId, profName) {
+    if (confirm(`¿Estás seguro de que deseas eliminar a ${profName}? Esta acción no se puede deshacer.`)) {
+        localStorage.removeItem(`user_${profId}`);
+        displayRegisteredProfessionals();
+        alert(`${profName} ha sido eliminado correctamente.`);
+    }
 }
 
 console.log('SmartCitas - Sistema completo cargado ✓');

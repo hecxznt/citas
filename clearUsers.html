@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar Usuarios</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        .message {
+            font-size: 18px;
+            color: #27ae60;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .details {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗑️ Eliminar Usuarios</h1>
+        <div id="result"></div>
+        <button onclick="location.href='index.html'">Volver a SmartCitas</button>
+    </div>
+
+    <script>
+        // Ejecutar la eliminación cuando carga la página
+        window.addEventListener('load', function() {
+            const resultDiv = document.getElementById('result');
+            const keysToDelete = [];
+            
+            // Recolectar todas las claves que comienzan con 'user_'
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('user_')) {
+                    keysToDelete.push(key);
+                }
+            }
+            
+            // Información antes de eliminar
+            let details = '<strong>Usuarios encontrados:</strong><br>';
+            keysToDelete.forEach((key, index) => {
+                const userData = JSON.parse(localStorage.getItem(key));
+                details += `${index + 1}. ${userData.fullName} (${userData.profession})<br>`;
+            });
+            
+            // Eliminar todas las claves
+            keysToDelete.forEach(key => {
+                localStorage.removeItem(key);
+            });
+            
+            // Eliminar currentUserId
+            localStorage.removeItem('currentUserId');
+            
+            // Mostrar resultado
+            resultDiv.innerHTML = `
+                <div class="message">✓ ¡Eliminación completada!</div>
+                <div class="details">
+                    ${details}
+                    <br><strong>Total eliminado: ${keysToDelete.length} usuario(s)</strong>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
