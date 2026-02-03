@@ -71,8 +71,36 @@ function setupRegisterForm() {
         localStorage.setItem('currentUserId', userData.id);
         currentUser = userData;
         
+        // Enviar datos a Google Sheets
+        sendToGoogleSheets(userData);
+        
         alert('¡Registro exitoso! Accediendo a tu dashboard privado...');
         goToDashboard();
+    });
+}
+
+// Función para enviar datos a Google Sheets
+function sendToGoogleSheets(userData) {
+    const googleScriptURL = 'https://script.google.com/a/macros/alumnos.utzac.edu.mx/s/AKfycbzT8vpsciQOnP68onDlswJ9_eUkSPlGdzi22Qw4-hK-ojR_Uk0G1eKNe0GxY4q37Ca0/exec';
+    
+    const dataToSend = {
+        fullName: userData.fullName,
+        email: userData.email,
+        phone: userData.phone,
+        businessName: userData.businessName,
+        profession: professions[userData.profession].name,
+        address: userData.address
+    };
+    
+    fetch(googleScriptURL, {
+        method: 'POST',
+        body: JSON.stringify(dataToSend)
+    })
+    .then(response => {
+        console.log('Registro guardado en Google Sheets');
+    })
+    .catch(error => {
+        console.error('Error al guardar en Google Sheets:', error);
     });
 }
 
