@@ -1166,10 +1166,96 @@ html, body {
     margin-top: 40px;
 }
 
-.registered-professionals-section {
+/* ==================== POR QUÉ ELEGIR ==================== */
+.why-choose-section {
+    padding: 60px 40px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+}
+
+.why-choose-section .section-header h2 {
+    font-size: 32px;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.why-choose-section .section-header p {
+    font-size: 16px;
+    color: #7f8c8d;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ==================== CARACTERÍSTICAS DESTACADAS ==================== */
+.features-showcase {
     padding: 60px 40px;
     background: white;
 }
+
+.features-grid-main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.feature-showcase-card {
+    background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #ecf0f1;
+}
+
+.feature-showcase-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+    border-color: #667eea;
+}
+
+.feature-emoji {
+    font-size: 50px;
+    margin-bottom: 15px;
+    display: block;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.feature-image {
+    width: 100%;
+    max-width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-image svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 4px 6px rgba(102, 126, 234, 0.1));
+    transition: all 0.3s ease;
+}
+
+.feature-showcase-card:hover .feature-image svg {
+    filter: drop-shadow(0 8px 12px rgba(102, 126, 234, 0.25));
+    transform: scale(1.05);
+}
+
+.feature-showcase-card h3 {
+    color: #2c3e50;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.feature-showcase-card p {
+    color: #7f8c8d;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
 
 .professionals-grid {
     display: grid;
